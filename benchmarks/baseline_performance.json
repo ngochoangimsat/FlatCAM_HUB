@@ -1,0 +1,55 @@
+{
+  "environment": {
+    "platform": "Windows-10-10.0.19045-SP0",
+    "processor": "Intel64 Family 6 Model 60 Stepping 3, GenuineIntel",
+    "machine": "AMD64",
+    "python_version": "3.14.10",
+    "qt_version": "6.12.1",
+    "pid": 19740,
+    "timestamp": "2026-11-29T04:48:35Z"
+  },
+  "initial_memory_mb": 0.0,
+  "projects": {
+    "SinWave_1KHz": {
+      "objects_count": 4,
+      "load_time_seconds": 1.0559,
+      "pan": {
+        "median_ms": 0.096,
+        "p95_ms": 0.304,
+        "p99_ms": 31.755,
+        "max_ms": 307.282,
+        "fps": 10433.0
+      },
+      "zoom": {
+        "median_ms": 36.132,
+        "p95_ms": 115.807,
+        "p99_ms": 192.309,
+        "max_ms": 253.97,
+        "fps": 27.7
+      },
+      "cam_isolation_seconds": 0.2006,
+      "memory_mb": 0.0
+    },
+    "VoltageRegulator": {
+      "objects_count": 4,
+      "load_time_seconds": 3.1133,
+      "pan": {
+        "median_ms": 0.083,
+        "p95_ms": 0.098,
+        "p99_ms": 21.157,
+        "max_ms": 206.565,
+        "fps": 12019.2
+      },
+      "zoom": {
+        "median_ms": 26.826,
+        "p95_ms": 30.979,
+        "p99_ms": 32.813,
+        "max_ms": 34.066,
+        "fps": 37.3
+      },
+      "cam_isolation_seconds": 0.1333,
+      "memory_mb": 0.0
+    }
+  },
+  "summary": {}
+}

@@ -1,0 +1,102 @@
+name: Build & Release Windows Installer
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12 (x64)
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: 'x64'
+
+      - name: Install Inno Setup
+        run: |
+          choco install innosetup --no-progress
+
+      - name: Install Python Dependencies
+        run: |
+          python -m pip install --upgrade pip setuptools wheel
+          python -m pip install -r requirements.txt
+          python -m pip install pyinstaller
+
+      - name: Run Logic & Translation Regression Tests
+        run: |
+          python tools/comprehensive_codebase_audit.py
+          python tools/test_logic_fixes.py
+          python tools/audit_vi_translation.py
+          python tools/test_all_tools_and_editors.py
+          python tools/test_preprocessors_suite.py
+          python tools/test_mandatory_suite.py
+
+      - name: Freeze Application with PyInstaller
+        run: |
+          pyinstaller --noconfirm FlatCAM.spec
+
+      - name: Verify Frozen OR-Tools Runtime
+        shell: powershell
+        run: |
+          $check = Start-Process -FilePath "$PWD\dist\FlatCAM\FlatCAM.exe" -ArgumentList '--check-native-dependencies' -WindowStyle Hidden -PassThru
+          if (-not $check.WaitForExit(60000)) {
+            $check.Kill()
+            throw 'Frozen native dependency check did not finish within 60 seconds.'
+          }
+          if ($check.ExitCode -ne 0) {
+            throw "Frozen native dependency check failed: exit code $($check.ExitCode)"
+          }
+
+      - name: Verify Frozen Build Size
+        shell: powershell
+        run: |
+          $size = (Get-ChildItem -Path dist\FlatCAM -Recurse | Measure-Object -Property Length -Sum).Sum / 1MB
+          Write-Host "Total frozen FlatCAM size: $size MB"
+          if ($size -lt 200) {
+            Write-Error "Build verification failed! Frozen size is only $size MB (expected > 400 MB). Check bundled dependencies."
+            Get-ChildItem -Path dist\FlatCAM -Recurse -Depth 2
+            exit 1
+          }
+
+      - name: Build Installer with Inno Setup
+        shell: powershell
+        run: |
+          if (Get-Command iscc -ErrorAction SilentlyContinue) {
+            iscc tools/installer.iss
+          } elseif (Test-Path "C:\Program Files (x86)\Inno Setup 6\ISCC.exe") {
+            & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" tools/installer.iss
+          } elseif (Test-Path "C:\Program Files\Inno Setup 6\ISCC.exe") {
+            & "C:\Program Files\Inno Setup 6\ISCC.exe" tools/installer.iss
+          } else {
+            Write-Error "Inno Setup compiler (iscc) not found!"
+            exit 1
+          }
+
+      - name: Upload Installer Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: FlatCAM-Setup-x64
+          path: dist_installer/*.exe
+
+      - name: Create or Update GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v8.995
+          name: "FlatCAM v8.995 Baseline Release"
+          files: dist_installer/*.exe
+          generate_release_notes: true
+          draft: false
+          prerelease: false

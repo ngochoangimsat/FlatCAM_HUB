@@ -1,0 +1,113 @@
+# =====================================================================
+# Python Bytecode & Runtime
+# =====================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyd
+
+# =====================================================================
+# Virtual Environments & Packages
+# =====================================================================
+.venv/
+.venv*/
+venv/
+venv*/
+env/
+env*/
+ENV/
+ENV*/
+build/
+dist/
+build_verified/
+dist_verified/
+dist_installer/
+*.egg-info/
+*.egg
+.eggs/
+pip-wheel-metadata/
+.installed.cfg
+*.manifest
+*.spec
+!FlatCAM.spec
+
+# =====================================================================
+# Testing, Coverage & Type Checking
+# =====================================================================
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.mypy_cache/
+.ruff_cache/
+nosetests.xml
+coverage.xml
+*.cover
+
+# =====================================================================
+# IDEs & Text Editors
+# =====================================================================
+.idea/
+.vscode/
+.vs/
+*.swp
+*.swo
+*~
+*.user
+*.suo
+*.sublime-project
+*.sublime-workspace
+
+# =====================================================================
+# Operating System Artifacts
+# =====================================================================
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+.Spotlight-V100
+.Trashes
+
+# =====================================================================
+# FlatCAM Runtime, Logs & Temporary Files
+# =====================================================================
+logs/
+*.log
+*.bak
+*.tmp
+temp/
+tmp/
+tests/tmp/
+*.FlatConfig
+*.flatconfig
+*.gcode.tmp
+flatcam_debug.log
+flatcam.log
+tools/audit_details.txt
+
+# =====================================================================
+# EDA & CAD Temporary Files (Altium, Proteus, KiCad)
+# =====================================================================
+History/
+__Previews/
+*.workspace
+*.pdsprj.*.workspace
+*.PrjPcbStructure
+*.Cam
+*.IntLib
+
+# =====================================================================
+# Environment variables & Local secrets
+# =====================================================================
+.env
+.env.*
+!.env.example

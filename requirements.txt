@@ -1,0 +1,35 @@
+# This file contains python only requirements to be installed with pip
+# Python packages that cannot be installed with pip (e.g. PyQt6, GDAL) are not included.
+# For Windows GDAL wheel can be found here: https://www.lfd.uci.edu/~gohlke/pythonlibs/#gdal
+# Usage: pip3 install -r requirements.txt
+
+pyqt6>=6.7
+numpy>=1.16
+matplotlib>=3.1
+cycler>=0.10
+python-dateutil>=2.1
+kiwisolver>=1.1
+six
+setuptools
+dill
+rtree
+pyopengl
+vispy
+ortools>=7.0
+svg.path>=4.0
+simplejson
+shapely>=1.7.0
+freetype-py
+fontTools
+rasterio
+lxml
+ezdxf
+qrcode>=6.1
+reportlab>=3.5
+svglib
+# Windows wheels are published as gdal-wheel; building the upstream gdal
+# source package on Windows requires a separate native GDAL SDK.
+gdal-wheel; sys_platform == "win32"
+gdal; sys_platform != "win32"
+pyserial>=3.4
+pywin32>=306; sys_platform == "win32"
